@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance Monitoring Dashboard</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <link rel="stylesheet" href="/static/css/bubbles.css">
+</head>
+<body>
+    <!-- Baloncuk Animasyon Arkaplanı -->
+    <div class="bubbles-container" id="bubblesContainer"></div>
+    
+    <!-- Ana Container -->
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <h1>Performance Monitor</h1>
+                </div>
+                <div class="status-badge" id="statusBadge">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Monitoring</span>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <!-- Refresh Button -->
+                <button class="control-btn refresh-btn" id="refreshBtn">
+                    <i class="fas fa-sync-alt"></i>
+                    <span>Refresh</span>
+                </button>
+                
+                <!-- Back to Main -->
+                <button class="control-btn back-btn" id="backBtn">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Ana Panel</span>
+                </button>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Performance Overview -->
+            <section class="performance-overview">
+                <div class="section-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> Performance Overview</h2>
+                    <div class="time-selector">
+                        <select id="timeRange">
+                            <option value="1">Son 1 Saat</option>
+                            <option value="24" selected>Son 24 Saat</option>
+                            <option value="168">Son 7 Gün</option>
+                            <option value="720">Son 30 Gün</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="metric-content">
+                            <div class="metric-value" id="totalTests">0</div>
+                            <div class="metric-label">Toplam Test</div>
+                            <div class="metric-change" id="testChange">+0%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="metric-content">
+                            <div class="metric-value" id="avgSuccessRate">0%</div>
+                            <div class="metric-label">Ortalama Başarı</div>
+                            <div class="metric-change" id="successChange">+0%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="metric-content">
+                            <div class="metric-value" id="totalProfit">0 USDT</div>
+                            <div class="metric-label">Toplam Kar</div>
+                            <div class="metric-change" id="profitChange">+0%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="metric-content">
+                            <div class="metric-value" id="avgExecutionTime">0s</div>
+                            <div class="metric-label">Ortalama Süre</div>
+                            <div class="metric-change" id="timeChange">+0%</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Charts Section -->
+            <section class="charts-section">
+                <div class="charts-grid">
+                    <!-- Performance Trend -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3><i class="fas fa-chart-area"></i> Performance Trend</h3>
+                            <div class="chart-controls">
+                                <button class="chart-btn" data-chart="trend">Trend</button>
+                                <button class="chart-btn active" data-chart="success">Başarı</button>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="performanceTrendChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Network Performance -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3><i class="fas fa-network-wired"></i> Network Performance</h3>
+                            <div class="chart-controls">
+                                <button class="chart-btn active" data-chart="network-profit">Kar</button>
+                                <button class="chart-btn" data-chart="network-time">Süre</button>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="networkPerformanceChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Success Rate Distribution -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3><i class="fas fa-pie-chart"></i> Başarı Dağılımı</h3>
+                            <div class="chart-controls">
+                                <button class="chart-btn active" data-chart="success-dist">Dağılım</button>
+                                <button class="chart-btn" data-chart="success-trend">Trend</button>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="successDistributionChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Commission Analysis -->
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <h3><i class="fas fa-calculator"></i> Komisyon Analizi</h3>
+                            <div class="chart-controls">
+                                <button class="chart-btn active" data-chart="commission-comp">Karşılaştırma</button>
+                                <button class="chart-btn" data-chart="commission-trend">Trend</button>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="commissionAnalysisChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Test Schedule Management -->
+            <section class="test-schedule">
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar-alt"></i> Test Schedule Management</h2>
+                    <button class="control-btn" id="runManualTest">
+                        <i class="fas fa-play"></i>
+                        <span>Manuel Test</span>
+                    </button>
+                </div>
+                
+                <div class="schedule-grid">
+                    <div class="schedule-card">
+                        <div class="schedule-header">
+                            <h4>Saatlik Test</h4>
+                            <label class="switch">
+                                <input type="checkbox" id="hourlyEnabled" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="schedule-details">
+                            <div class="schedule-info">
+                                <span class="label">Örnek Sayısı:</span>
+                                <input type="number" id="hourlySamples" value="10" min="5" max="50">
+                            </div>
+                            <div class="schedule-info">
+                                <span class="label">Son Çalışma:</span>
+                                <span id="hourlyLastRun">-</span>
+                            </div>
+                            <div class="schedule-info">
+                                <span class="label">Sonuç:</span>
+                                <span id="hourlyResult" class="result-badge">-</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="schedule-card">
+                        <div class="schedule-header">
+                            <h4>Günlük Test</h4>
+                            <label class="switch">
+                                <input type="checkbox" id="dailyEnabled" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="schedule-details">
+                            <div class="schedule-info">
+                                <span class="label">Örnek Sayısı:</span>
+                                <input type="number" id="dailySamples" value="50" min="20" max="200">
+                            </div>
+                            <div class="schedule-info">
+                                <span class="label">Son Çalışma:</span>
+                                <span id="dailyLastRun">-</span>
+                            </div>
+                            <div class="schedule-info">
+                                <span class="label">Sonuç:</span>
+                                <span id="dailyResult" class="result-badge">-</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="schedule-card">
+                        <div class="schedule-header">
+                            <h4>Haftalık Test</h4>
+                            <label class="switch">
+                                <input type="checkbox" id="weeklyEnabled">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="schedule-details">
+                            <div class="schedule-info">
+                                <span class="label">Örnek Sayısı:</span>
+                                <input type="number" id="weeklySamples" value="100" min="50" max="500">
+                            </div>
+                            <div class="schedule-info">
+                                <span class="label">Son Çalışma:</span>
+                                <span id="weeklyLastRun">-</span>
+                            </div>
+                            <div class="schedule-info">
+                                <span class="label">Sonuç:</span>
+                                <span id="weeklyResult" class="result-badge">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Recent Test Results -->
+            <section class="recent-results">
+                <div class="section-header">
+                    <h2><i class="fas fa-history"></i> Recent Test Results</h2>
+                    <div class="result-filters">
+                        <select id="resultFilter">
+                            <option value="all">Tüm Testler</option>
+                            <option value="hourly">Saatlik</option>
+                            <option value="daily">Günlük</option>
+                            <option value="weekly">Haftalık</option>
+                            <option value="manual">Manuel</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="results-table-container">
+                    <table class="results-table">
+                        <thead>
+                            <tr>
+                                <th>Zaman</th>
+                                <th>Tip</th>
+                                <th>Test Sayısı</th>
+                                <th>Başarı Oranı</th>
+                                <th>Toplam Kar</th>
+                                <th>Süre</th>
+                                <th>Durum</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentResultsBody">
+                            <!-- Dynamic content -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="/static/js/bubbles.js"></script>
+    <script src="/static/js/advanced-charts.js"></script>
+    <script src="/static/js/performance-dashboard.js"></script>
+</body>
+</html>

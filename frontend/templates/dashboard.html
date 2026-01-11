@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arbitrage Dashboard - Ana Panel</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <link rel="stylesheet" href="/static/css/bubbles.css">
+</head>
+<body>
+    <!-- Baloncuk Animasyon Arkaplanı -->
+    <div class="bubbles-container" id="bubblesContainer"></div>
+    
+    <!-- Ana Container -->
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <h1>Arbitrage Bot</h1>
+                </div>
+                <div class="status-badge" id="statusBadge">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Bağlanıyor...</span>
+                </div>
+            </div>
+            
+            <div class="header-center">
+                <!-- Mode Switcher -->
+                <div class="mode-switcher">
+                    <button class="mode-btn active" data-mode="triangle" id="triangleBtn">
+                        <i class="fas fa-project-diagram"></i>
+                        <span>Triangle</span>
+                    </button>
+                    <button class="mode-btn" data-mode="cross" id="crossBtn">
+                        <i class="fas fa-exchange-alt"></i>
+                        <span>Cross-Exchange</span>
+                    </button>
+                </div>
+                
+                <!-- Navigation Menu -->
+                <div class="navigation-menu">
+                    <a href="/" class="nav-item active" id="mainNav">
+                        <i class="fas fa-home"></i>
+                        <span>Ana Panel</span>
+                    </a>
+                    <a href="/dashboard/binance" class="nav-item" id="binanceNav">
+                        <i class="fab fa-bitcoin"></i>
+                        <span>Binance</span>
+                    </a>
+                    <a href="/dashboard/kucoin" class="nav-item" id="kucoinNav">
+                        <i class="fas fa-coins"></i>
+                        <span>KuCoin</span>
+                    </a>
+                    <a href="/dashboard/okx" class="nav-item" id="okxNav">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>OKX</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <!-- Bot Control -->
+                <button class="control-btn start-btn" id="startBtn">
+                    <i class="fas fa-play"></i>
+                    <span>Başlat</span>
+                </button>
+                <button class="control-btn stop-btn" id="stopBtn" style="display:none;">
+                    <i class="fas fa-stop"></i>
+                    <span>Durdur</span>
+                </button>
+                
+                <!-- Comprehensive Test -->
+                <button class="control-btn backtest-btn" id="backtestBtn">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Test</span>
+                </button>
+                
+                <!-- Performance Dashboard Button -->
+                <a href="/performance" class="control-btn">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Performance</span>
+                </a>
+                
+                <!-- Settings -->
+                <button class="icon-btn" id="settingsBtn">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon profit">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Toplam Kar</div>
+                        <div class="stat-value" id="totalProfit">$0.00</div>
+                        <div class="stat-change positive">+0%</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon trades">
+                        <i class="fas fa-exchange-alt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Toplam İşlem</div>
+                        <div class="stat-value" id="totalTrades">0</div>
+                        <div class="stat-change">Başarı: <span id="successRate">0%</span></div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon opportunities">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">Aktif Fırsatlar</div>
+                        <div class="stat-value" id="activeOpportunities">0</div>
+                        <div class="stat-change">Canlı</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon pairs">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">İzlenen Çiftler</div>
+                        <div class="stat-value" id="activePairs">28</div>
+                        <div class="stat-change">3 Borsa</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- All Exchanges Summary Panel -->
+            <div class="exchanges-summary-panel" id="exchangesSummaryPanel">
+                <!-- Exchange Summary Cards -->
+                <a href="/dashboard/binance" class="exchange-summary-card" data-exchange="binance" id="binanceSummary">
+                    <div class="exchange-header">
+                        <div class="exchange-logo">
+                            <div class="logo-icon binance-logo"></div>
+                            <span class="exchange-name">Binance</span>
+                        </div>
+                        <div class="exchange-status">
+                            <span class="status-dot online"></span>
+                            <span>Bağlı</span>
+                        </div>
+                        <div class="exchange-arrow">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                    <div class="balance-info">
+                        <div class="balance-item">
+                            <span class="label">USDT Bakiyesi:</span>
+                            <span class="value" id="binanceUSDT">$500.00</span>
+                        </div>
+                        <div class="balance-item">
+                            <span class="label">Günlük Kar:</span>
+                            <span class="value profit" id="binanceProfit">+$0.00</span>
+                        </div>
+                        <div class="balance-item">
+                            <span class="label">Toplam İşlem:</span>
+                            <span class="value" id="binanceTrades">0</span>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="/dashboard/kucoin" class="exchange-summary-card" data-exchange="kucoin" id="kucoinSummary">
+                    <div class="exchange-header">
+                        <div class="exchange-logo">
+                            <div class="logo-icon kucoin-logo"></div>
+                            <span class="exchange-name">KuCoin</span>
+                        </div>
+                        <div class="exchange-status">
+                            <span class="status-dot online"></span>
+                            <span>Bağlı</span>
+                        </div>
+                        <div class="exchange-arrow">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                    <div class="balance-info">
+                        <div class="balance-item">
+                            <span class="label">USDT Bakiyesi:</span>
+                            <span class="value" id="kucoinUSDT">$500.00</span>
+                        </div>
+                        <div class="balance-item">
+                            <span class="label">Günlük Kar:</span>
+                            <span class="value profit" id="kucoinProfit">+$0.00</span>
+                        </div>
+                        <div class="balance-item">
+                            <span class="label">Toplam İşlem:</span>
+                            <span class="value" id="kucoinTrades">0</span>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="/dashboard/okx" class="exchange-summary-card" data-exchange="okx" id="okxSummary">
+                    <div class="exchange-header">
+                        <div class="exchange-logo">
+                            <div class="logo-icon okx-logo"></div>
+                            <span class="exchange-name">OKX</span>
+                        </div>
+                        <div class="exchange-status">
+                            <span class="status-dot online"></span>
+                            <span>Bağlı</span>
+                        </div>
+                        <div class="exchange-arrow">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                    <div class="balance-info">
+                        <div class="balance-item">
+                            <span class="label">USDT Bakiyesi:</span>
+                            <span class="value" id="okxUSDT">$500.00</span>
+                        </div>
+                        <div class="balance-item">
+                            <span class="label">Günlük Kar:</span>
+                            <span class="value profit" id="okxProfit">+$0.00</span>
+                        </div>
+                        <div class="balance-item">
+                            <span class="label">Toplam İşlem:</span>
+                            <span class="value" id="okxTrades">0</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="content-grid">
+                <!-- Opportunities Panel -->
+                <div class="panel opportunities-panel">
+                    <div class="panel-header">
+                        <h2>
+                            <i class="fas fa-chart-line"></i>
+                            <span id="opportunitiesTitle">Tüm Borsalar - Canlı Fırsatlar</span>
+                        </h2>
+                        <div class="panel-actions">
+                            <button class="icon-btn-small" id="refreshOpportunities">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="panel-content" id="opportunitiesContent">
+                        <div class="empty-state">
+                            <i class="fas fa-search"></i>
+                            <p>Fırsat aranıyor...</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Chart Panel -->
+                <div class="panel chart-panel">
+                    <div class="panel-header">
+                        <h2>
+                            <i class="fas fa-chart-area"></i>
+                            Kar Grafiği
+                        </h2>
+                        <div class="panel-actions">
+                            <select class="time-selector" id="chartTimeframe">
+                                <option value="15m">15 Dakika</option>
+                                <option value="1h">1 Saat</option>
+                                <option value="4h">4 Saat</option>
+                                <option value="24h" selected>Günlük</option>
+                                <option value="7d">7 Gün</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="panel-content">
+                        <canvas id="profitChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Activity Log -->
+                <div class="panel activity-panel">
+                    <div class="panel-header">
+                        <h2>
+                            <i class="fas fa-list"></i>
+                            Aktivite Logu
+                        </h2>
+                        <div class="panel-actions">
+                            <button class="icon-btn-small" id="clearLog">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="panel-content" id="activityLog">
+                        <div class="log-entry">
+                            <span class="log-time">--:--:--</span>
+                            <span class="log-message">Sistem başlatılıyor...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Notification Container -->
+    <div class="notification-container" id="notificationContainer"></div>
+    
+    <!-- Notifications Container -->
+    <div id="notifications-container" class="notifications-container"></div>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="/static/js/bubbles.js"></script>
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Costa\Desktop\Arbitrage\src\scanner\ws_feed_wiring.py", line 24, in <module>
+    from src.exchanges import binance_ws, kucoin_ws, bybit_ws
+  File "C:\Users\Costa\Desktop\Arbitrage\src\exchanges\__init__.py", line 17, in <module>
+    from .kucoin_ws import KuCoinWebSocket
+  File "C:\Users\Costa\Desktop\Arbitrage\src\exchanges\kucoin_ws.py", line 16, in <module>
+    class KuCoinWebSocket:
+  File "C:\Users\Costa\Desktop\Arbitrage\src\exchanges\kucoin_ws.py", line 310, in KuCoinWebSocket
+    def _apply_side(self, symbol: str, updates: List, side: str) -> None:
+                                                ^^^^
+NameError: name 'List' is not defined. Did you mean: 'list'?

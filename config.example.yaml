@@ -1,0 +1,241 @@
+exchanges:
+  binance:
+    rest: "https://api.binance.com"
+    api_key: "<API_KEY>"
+    api_secret: "<API_SECRET>"
+    taker_fee_pct: 0.001
+    maker_fee_pct: 0.001
+    rate_limit_per_sec: 8
+    retries: 3
+  bybit:
+    rest: "https://api.bybit.com"
+    api_key: "<API_KEY>"
+    api_secret: "<API_SECRET>"
+    taker_fee_pct: 0.001
+    maker_fee_pct: 0.001
+    rate_limit_per_sec: 6
+    retries: 3
+  kucoin:
+    rest: "https://api.kucoin.com"
+    api_key: "<API_KEY>"
+    api_secret: "<API_SECRET>"
+    api_passphrase: "<API_PASSPHRASE>"
+    taker_fee_pct: 0.001
+    maker_fee_pct: 0.001
+    rate_limit_per_sec: 6
+    retries: 3
+
+quotes_allowed: ["USDT"]
+
+excluded_bases:
+  - XRP
+  - ADA
+  - DOGE
+  - TRX
+  - TON
+  - WBTC
+  - WETH
+  - BTCB
+  - USDE
+  - USD1
+  - USDP
+  - USDT
+  - USDC
+  - DAI
+  - TUSD
+  - FDUSD
+  - FLOW
+  - FTT
+  - USTC
+  - LUNC
+
+presets:
+  active_preset: MEDIUM_INV_1000
+
+  # --- Transfer mode (withdraw dahil) ---
+  MEDIUM:
+    target_notional_usdt: 200
+    notional_grid_usdt: [100, 250, 500, 1000]
+    stale_price_max_ms: 1000
+    min_gross_spread_pct: 0.50
+    max_gross_spread_pct: 0.35
+    min_net_profit_pct: 0.03
+    min_net_profit_usdt: 0.20
+    fee_mode: taker
+    min_headroom_pct_taker: 0.01
+    min_headroom_pct: 0.015
+    max_withdraw_ratio_pct: 0.05
+    max_withdraw_fee_usdt: null
+    enforce_net_positive: false
+    allow_volume_missing: true
+    min_24h_quote_volume_usdt: 20000
+    max_inside_spread_pct: 1.50
+    min_orderbook_depth_usdt: 150
+    max_total_slippage_pct: 0.45
+
+  MEDIUM_DISCOVER:
+    target_notional_usdt: 200
+    stale_price_max_ms: 1200
+    min_gross_spread_pct: 0.15
+    max_gross_spread_pct: 0.35
+    min_net_profit_pct: 0.03
+    min_net_profit_usdt: 0.20
+    min_headroom_pct_taker: 0.01
+    min_headroom_pct: 0.015
+    max_withdraw_ratio_pct: 0.05
+    max_withdraw_fee_usdt: null
+    enforce_net_positive: false
+    allow_volume_missing: true
+    min_24h_quote_volume_usdt: 20000
+    max_inside_spread_pct: 1.50
+    min_orderbook_depth_usdt: 150
+    max_total_slippage_pct: 0.45
+
+  # --- Inventory mode (prefunded) ---
+  MEDIUM_INV:
+    target_notional_usdt: 200
+    notional_grid_usdt: [100, 250, 500, 1000]
+    stale_price_max_ms: 1500
+    min_gross_spread_pct: 0.12
+    max_gross_spread_pct: 0.35
+    min_net_profit_pct: 0.01
+    min_net_profit_usdt: 0.02
+    fee_mode: taker
+    min_headroom_pct_taker: 0.01
+    min_headroom_pct: 0.015
+    max_withdraw_ratio_pct: null
+    max_withdraw_fee_usdt: null
+    enforce_net_positive: false
+    allow_volume_missing: true
+    min_24h_quote_volume_usdt: 20000
+    max_inside_spread_pct: 1.50
+    min_orderbook_depth_usdt: 250
+    max_total_slippage_pct: 0.80
+
+  LIQUID_INV_1000:
+    target_notional_usdt: 1000
+    stale_price_max_ms: 1500
+    min_gross_spread_pct: 0.05
+    max_gross_spread_pct: 0.35
+    min_net_profit_pct: 0.00
+    min_net_profit_usdt: 0.00
+    min_headroom_pct_taker: 0.01
+    min_headroom_pct: 0.015
+    max_withdraw_ratio_pct: null
+    max_withdraw_fee_usdt: null
+    enforce_net_positive: false
+    allow_volume_missing: false
+    min_24h_quote_volume_usdt: 5000000
+    max_inside_spread_pct: 0.20
+    min_orderbook_depth_usdt: 20000
+    max_total_slippage_pct: 0.20
+
+  # Inventory discovery (çok aday gör, sonra validate et)
+  MEDIUM_DISCOVER_INV:
+    target_notional_usdt: 200
+    stale_price_max_ms: 2500
+    min_gross_spread_pct: 0.08
+    max_gross_spread_pct: 0.35
+    min_net_profit_pct: 0.01
+    min_net_profit_usdt: 0.01
+    min_headroom_pct_taker: 0.01
+    min_headroom_pct: 0.015
+    max_withdraw_ratio_pct: null
+    max_withdraw_fee_usdt: null
+    enforce_net_positive: false
+    allow_volume_missing: true
+    min_24h_quote_volume_usdt: 20000
+    max_inside_spread_pct: 2.00
+    min_orderbook_depth_usdt: 150
+    max_total_slippage_pct: 0.90
+
+  # Asıl hedef: 1000 USDT inventory + gerçekçi net
+  MEDIUM_INV_1000:
+    target_notional_usdt: 1000
+    notional_grid_usdt: [100, 250, 500, 1000]
+    stale_price_max_ms: 3000
+    min_gross_spread_pct: 0.10
+    max_gross_spread_pct: 0.35
+    min_net_profit_pct: 0.01
+    min_net_profit_usdt: 0.02
+    fee_mode: taker
+    min_headroom_pct_taker: 0.01
+    min_headroom_pct: 0.015
+    max_withdraw_ratio_pct: null
+    max_withdraw_fee_usdt: null
+    enforce_net_positive: false
+    allow_volume_missing: true
+    min_24h_quote_volume_usdt: 50000
+    max_inside_spread_pct: 1.50
+    min_orderbook_depth_usdt: 1500
+    max_total_slippage_pct: 0.80
+
+  MEDIUM_FLEX:
+    target_notional_usdt: 200
+    stale_price_max_ms: 1500
+    min_gross_spread_pct: 0.30
+    max_gross_spread_pct: 0.35
+    min_net_profit_pct: 0.15
+    min_net_profit_usdt: 0.30
+    min_headroom_pct_taker: 0.01
+    min_headroom_pct: 0.015
+    allow_volume_missing: true
+    min_24h_quote_volume_usdt: 500000
+    max_inside_spread_pct: 0.30
+    min_orderbook_depth_usdt: 10000
+    max_total_slippage_pct: 0.45
+
+  MEDIUM_PLUS:
+    target_notional_usdt: 200
+    stale_price_max_ms: 1500
+    min_gross_spread_pct: 0.45
+    max_gross_spread_pct: 0.35
+    min_net_profit_pct: 0.25
+    min_net_profit_usdt: 0.50
+    min_headroom_pct_taker: 0.01
+    min_headroom_pct: 0.015
+    allow_volume_missing: false
+    min_24h_quote_volume_usdt: 1000000
+    max_inside_spread_pct: 0.20
+    min_orderbook_depth_usdt: 20000
+    max_total_slippage_pct: 0.30
+
+scanning:
+  top_gross: 300
+  top_net: 10
+  concurrency: 12
+  stale_price_max_ms: 1500
+  discovery_top_k: 500
+  max_ob_drift_pct: 0.15
+  loops_default: 30
+  sleep_ms_default: 120
+  request_timeout_s: 8
+  retry_backoff_ms: [250, 750, 1500]
+
+slippage:
+  depth_levels: 50
+  orderbook_depth_limit: 200
+  depth_window_pct: 0.2
+
+withdraw_fees:
+  cache_path: ".cache/withdraw_fees.json"
+  cache_ttl_hours: 6
+  allow_unknown: true
+  unknown_fee_penalty_pct: 0.15
+  unknown_fee_min_usdt: 0.05
+  unknown_fee_max_usdt: 1.00
+  prefer_min_chain: true
+  refresh_on_start: false
+  withdrawal_disabled_blacklist: []
+
+ranking:
+  weights:
+    w1: 1.0
+    w2: 0.15
+    w3: 0.9
+    w4: 0.7
+    w5: 0.3
+
+logging:
+  level: INFO
+  format: plain
